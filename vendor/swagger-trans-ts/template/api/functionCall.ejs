@@ -1,0 +1,50 @@
+<% 
+    const {api, act, _} = it;
+    const {description, functionName, requestModule, requestInterfaceName, dataName, responseModule ,responseInterfaceName, method, url} = api;
+
+    const getRequestDataType = () => {
+        if(dataName){
+            if(requestModule){
+                return `${requestModule}.${requestInterfaceName}`;
+            }else{
+                return requestInterfaceName;
+            }
+        }
+        return undefined;
+    }
+
+    const importDataType = getRequestDataType();
+
+    const getResponseType = () => {
+        if(responseInterfaceName){
+            if(responseModule){
+                return `${responseModule}.${responseInterfaceName}`;
+            }
+            return responseInterfaceName;
+        }
+        return 'void';
+    }
+
+    const responseType = getResponseType();
+
+    const calculateUrl = act(() => {
+        if(!/\{[^{}]+}/.test(url)){
+            return `"${url}"`;
+        }
+
+        const calUrl = url.replace(/\{([^{}]+)\}/g, function(match, key) {
+            return `\${${dataName}.${key}}`;
+        });
+        return `\`${calUrl}\``;
+    })
+%>
+
+<%~ includeFile('./api-doc.ejs', it) %>
+export function <%~ functionName %>(<%~ dataName ? `${dataName}: ${importDataType},` : ''%> ): Response<<%~ responseType %>> {
+    // @ts-ignore
+    fetcher.stores = this;
+    return fetcher.fetch(<%~ calculateUrl %>, null, {
+        method: '<%~ method %>',
+        <%~dataName ? `data: ${dataName},` : '' %>
+    });
+}

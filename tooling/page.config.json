@@ -1,0 +1,79 @@
+{
+  "name": "MockActivityWorkbench",
+  "service": {
+    "activityUserInfo": "/api/activity/find_user_info",
+    "activityUserStatus": "/api/activity/find_user_status",
+    "activityConfigBase": "/api/map/activity/configs",
+    "activityList": "/api/map/activity/list",
+    "bundleList": "/api/bundle/list",
+    "bundleDetail": "/api/bundle/{id}/detail"
+  },
+  "modules": [
+    {
+      "id": "HeroBanner",
+      "name": "HeroBanner",
+      "logic": "HeroBanner",
+      "outputPath": "./src/generated/components/HeroBanner",
+      "view": "default"
+    },
+    {
+      "id": "ActionPanel",
+      "name": "ActionPanel",
+      "logic": "ActionPanel",
+      "outputPath": "./src/generated/components/ActionPanel",
+      "view": "default",
+      "slot": {
+        "ActionCard": {
+          "name": "ActionCard",
+          "logic": "ActionCard",
+          "view": "default"
+        }
+      }
+    },
+    {
+      "id": "RewardGrid",
+      "name": "RewardGrid",
+      "logic": "RewardGrid",
+      "outputPath": "./src/generated/components/RewardGrid",
+      "view": "default",
+      "slot": {
+        "RewardCard": {
+          "name": "RewardCard",
+          "logic": "RewardCard",
+          "view": "default"
+        }
+      }
+    }
+  ],
+  "container": [
+    {
+      "name": "GeneratedActivityPage",
+      "theme": "default",
+      "imports": [
+        "import styles from './styles.module.scss';",
+        "import classNames from 'classnames/bind';",
+        "import { HeroBanner } from '@/generated/components/HeroBanner';",
+        "import { ActionPanel } from '@/generated/components/ActionPanel';",
+        "import { RewardGrid } from '@/generated/components/RewardGrid';"
+      ],
+      "init": [
+        "const cn = classNames.bind(styles);"
+      ],
+      "modules": [
+        {
+          "id": "HeroBanner",
+          "wrapper": "<section className={cn('section', 'sectionHero')}>{module}</section>"
+        },
+        {
+          "id": "ActionPanel",
+          "wrapper": "<section className={cn('section')}>{module}</section>"
+        },
+        {
+          "id": "RewardGrid",
+          "wrapper": "<section className={cn('section')}>{module}</section>"
+        }
+      ],
+      "outputPath": "./src/generated/pages/GeneratedActivityPage"
+    }
+  ]
+}

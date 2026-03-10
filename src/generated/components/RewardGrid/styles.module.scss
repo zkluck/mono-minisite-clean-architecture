@@ -1,0 +1,88 @@
+/* 模块: RewardGrid */
+.panel {
+  display: grid;
+  gap: 20px;
+  padding: 26px;
+  border-radius: 28px;
+  border: 1px solid rgba(22, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 18px 42px rgba(28, 55, 90, 0.08);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.caption {
+  display: inline-flex;
+  margin-bottom: 10px;
+  color: #1d63f3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: #162033;
+  font-size: 24px;
+}
+
+.description {
+  margin: 0;
+  color: #5c6b82;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .header,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* 模块: RewardCard */
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(24, 194, 150, 0.12), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 250, 247, 0.96));
+  border: 1px solid rgba(22, 32, 51, 0.08);
+}
+
+.tier {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(24, 194, 150, 0.1);
+  color: #148a68;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: #162033;
+  font-size: 18px;
+}
+
+.summary {
+  margin: 0;
+  color: #5c6b82;
+  font-size: 14px;
+  line-height: 1.7;
+}

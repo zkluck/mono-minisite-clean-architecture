@@ -1,0 +1,43 @@
+{
+  "name": "swagger-trans-ts",
+  "version": "2.1.5",
+  "description": "transfer swagger to ts api",
+  "main": "index.js",
+  "scripts": {
+    "test": "node ./dist/index.js -o nService -ir -f ./swagger.json -b /test -M aggregation 封禁解封用户 用户关系管理",
+    "dev": "ts-node --project tsconfig.json src/index.ts -t ./swagger-tpl -o ./service -f http://7.24.140.90:18999/platapi/platapi.json -h Config.MAP_API_ORIGIN",
+    "dev:in-header": "ts-node --project tsconfig.json src/index.ts -t ./swagger-tpl -o ./service -f ./swagger.json -j ./api-filter.json -h Config.MAP_API_ORIGIN",
+    "dev:auth": "ts-node --project tsconfig.json src/index.ts -t ./swagger-tpl -o ./service -f https://dev-create-api-up5.ot.netease.com/v2/api-docs -j ./api-filter.json -h Config.MAP_API_ORIGIN",
+    "demo": "node ./dist/index.js -o ./service -f ./swagger.json -h Config.MAP_API_ORIGIN",
+    "demo-filter": "node ./dist/index.js -o ./service -f ./swagger.json -j ./api-filter.json -h Config.MAP_API_ORIGIN",
+    "build:types-comment": "node ./dist/index.js -t ./swagger-tpl -o ./service -f https://dev-comment-api-up5.ot.netease.com/v2/api-docs -j ./api-filter.json -h Config.COMMENT_API_ORIGIN",
+    "build:types-platapi": "ts-node --project tsconfig.json src/index.ts -t ./swagger-tpl -o ./src/common/service/plat -f http://7.24.140.90:18999/platapi/platapi.json -j ./api-filter.json -h Config.PLAT_API_ORIGIN",
+    "build:types-new-map": "ts-node --project tsconfig.json src/index.ts -t ./swagger-tpl -o ./src/common/service/map -f https://dev-map-api-up5.ot.netease.com/v2/api-docs -j ./api-filter.json -h Config.GATEWAY_ORIGIN!",
+    "build": "tsc"
+  },
+  "bin": "./dist/index.js",
+  "type": "commonjs",
+  "keywords": [],
+  "author": "zhouxianfeng",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.4.0",
+    "commander": "^10.0.1",
+    "dtsgenerator": "^3.18.0",
+    "eta": "^2.2.0",
+    "glob": "^10.2.2",
+    "lodash": "^4.17.21",
+    "minimist": "^1.2.8",
+    "mkdirp": "^3.0.1",
+    "ora": "^5.1.0",
+    "prettier": "2.8.8",
+    "typescript": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.14.194",
+    "@types/minimist": "^1.2.2",
+    "@types/node": "^18.16.0",
+    "@types/prettier": "^2.7.2",
+    "ts-node": "^10.9.2"
+  }
+}

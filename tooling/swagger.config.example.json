@@ -1,0 +1,18 @@
+{
+  "targets": [
+    {
+      "name": "activity",
+      "source": "https://example.com/v2/api-docs",
+      "output": "./src/generated/service/activity",
+      "hostExpression": "AppConfigStore.apiOrigin",
+      "filter": "./tooling/api-filter.json"
+    },
+    {
+      "name": "mall",
+      "source": "https://example.com/mall/v2/api-docs",
+      "output": "./src/generated/service/mall",
+      "hostExpression": "AppConfigStore.mallOrigin",
+      "filter": "./tooling/api-filter.json"
+    }
+  ]
+}

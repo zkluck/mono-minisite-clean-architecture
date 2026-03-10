@@ -1,0 +1,7 @@
+<% 
+    const {act, _, exports} = it;
+%>
+/* eslint-disable */
+<% exports.forEach(item => { %>
+<%~ includeFile('./interface-item.ejs', {item, act, _})  %>
+<%}) %>

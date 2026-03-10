@@ -1,0 +1,16 @@
+[
+  {
+    "id": "RewardGrid",
+    "name": "RewardGrid",
+    "logic": "RewardGrid",
+    "outputPath": "./src/generated/components/RewardGrid",
+    "view": "default",
+    "slot": {
+      "RewardCard": {
+        "name": "RewardCard",
+        "logic": "RewardCard",
+        "view": "default"
+      }
+    }
+  }
+]

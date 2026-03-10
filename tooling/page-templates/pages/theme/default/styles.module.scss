@@ -1,0 +1,19 @@
+.container {
+  display: grid;
+  gap: 24px;
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 8px 0 48px;
+}
+
+.content {
+  width: 100%;
+}
+
+.section {
+  width: 100%;
+}
+
+.sectionHero {
+  margin-top: 8px;
+}

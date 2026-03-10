@@ -1,0 +1,8 @@
+{
+  "/api/activity/find_user_info": 1,
+  "/api/activity/find_user_status": 1,
+  "/api/map/activity/configs": 1,
+  "/api/map/activity/list": 1,
+  "/api/bundle/list": 1,
+  "/api/bundle/{id}/detail": 1
+}

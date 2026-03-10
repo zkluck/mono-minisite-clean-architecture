@@ -1,0 +1,9 @@
+[
+  {
+    "id": "HeroBanner",
+    "name": "HeroBanner",
+    "logic": "HeroBanner",
+    "outputPath": "./src/generated/components/HeroBanner",
+    "view": "default"
+  }
+]

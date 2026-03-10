@@ -1,0 +1,31 @@
+/* eslint-disable */
+import { FetchService, Option, Response } from './baseInterface'
+import CommonFetcher from 'service/CommonFetcher';
+import Config from 'config';
+
+<%
+const {apies, act, host, _} = it;
+
+const allImports = apies.map(item => {
+  const {requestModule, responseModule} = item;
+  return requestModule || responseModule;
+}).filter(item => item)
+
+const imports = Array.from(new Set(allImports));
+
+%>
+
+const fetcher = new CommonFetcher(
+  <%= host %>,
+  ''
+);
+
+<% imports.forEach((name) => { %>
+import * as <%~ name %> from '../I<%~ name %>';
+<% }) %>
+
+<% apies.forEach((api) => { %>
+
+  <%~ includeFile('./functionCall.ejs', {api, act, _}) %>;
+
+<% }) %>

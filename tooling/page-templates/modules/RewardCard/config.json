@@ -1,0 +1,9 @@
+[
+  {
+    "id": "RewardCard",
+    "name": "RewardCard",
+    "logic": "RewardCard",
+    "outputPath": "./src/generated/components/RewardCard",
+    "view": "default"
+  }
+]

@@ -1,0 +1,13 @@
+<% 
+    const {api, act, _} = it;
+    const descriptionStr = act(() => {
+        if(!api.description){
+            return '';
+        }
+        const lines = api.description.split('\n').map(item => `* ${_.trim(item)}`);
+
+        return ['/**', ...lines, '*/'].join('\n') + '\n';
+    })
+%>
+
+<%~ descriptionStr  %>

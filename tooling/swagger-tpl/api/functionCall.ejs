@@ -1,0 +1,69 @@
+<% 
+    const {api, act, _} = it;
+    const {functionName, requestModule, requestInterfaceName, dataName, responseModule ,responseInterfaceName, method, url, requirePostParams, thePostParams} = api;
+
+    const getRequestDataType = () => {
+        if(dataName){
+            if(requestModule && requestInterfaceName){
+                return `${requestModule}.${requestInterfaceName}`;
+            }
+            if(requestInterfaceName){
+                return requestInterfaceName;
+            }
+            return 'Record<string, unknown>';
+        }
+        return undefined;
+    }
+
+    const importDataType = getRequestDataType();
+
+    const getResponseType = () => {
+        if(responseInterfaceName){
+            if(responseModule){
+                return `${responseModule}.${responseInterfaceName}`;
+            }
+            return responseInterfaceName;
+        }
+        return 'unknown';
+    }
+
+    const responseType = getResponseType();
+    const normalizedMethod = (method || 'get').toUpperCase();
+
+    const calculateUrl = act(() => {
+        if(!/\{[^{}]+}/.test(url)){
+            return `"${url}"`;
+        }
+
+        const calUrl = url.replace(/\{([^{}]+)\}/g, function(match, key) {
+            return `\${${dataName}.${key}}`;
+        });
+        return `\`${calUrl}\``;
+    })
+
+    const configEntries = act(() => {
+        const entries = [`method: '${normalizedMethod}'`];
+
+        if (dataName) {
+            if (normalizedMethod === 'GET' || normalizedMethod === 'DELETE') {
+                entries.push(`query: ${dataName} as unknown as QueryData`);
+            } else {
+                entries.push(`body: ${dataName}`);
+                if (requirePostParams && thePostParams && thePostParams.length) {
+                    entries.push(`query: pickKeys(${dataName}, [${thePostParams.map(v => JSON.stringify(v)).join(', ')}]) as unknown as QueryData`);
+                }
+            }
+        }
+
+        return entries.join(',\n    ');
+    })
+%>
+
+<%~ includeFile('./api-doc.ejs', it) %>
+export function <%~ functionName %>(<%~ dataName ? `${dataName}: ${importDataType}, ` : ''%>extraConfig: RequestExtraConfig = {}): Response<<%~ responseType %>> {
+    const requestUrl = <%~ calculateUrl %>;
+    return httpClient.request<<%~ responseType %>>(requestUrl, {
+        ...extraConfig,
+        <%~ configEntries %>
+    });
+}

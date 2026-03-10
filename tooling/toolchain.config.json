@@ -1,0 +1,39 @@
+{
+  "project": "demo",
+  "minisite": "activity-template",
+  "appId": "",
+  "deploy": {
+    "htmlOutputDir": "./temp/activity-template"
+  },
+  "build": {
+    "legacy": true,
+    "assetsBaseDir": "demo/activity-template",
+    "manualChunks": {
+      "vendor": ["react", "react-dom", "react-router-dom"]
+    }
+  },
+  "html": {
+    "title": "Mono Minisite Activity",
+    "keywords": "activity, minisite, react, template",
+    "description": "Mono Minisite 完整活动模板",
+    "icon": "",
+    "pageConfig": {
+      "name": "Mono Minisite Activity",
+      "share": {
+        "img": "",
+        "title": "Mono Minisite Activity"
+      }
+    }
+  },
+  "cdn": {
+    "bucket": "",
+    "endpoint": "",
+    "ignore": "**/*.html"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5173,
+    "proxy": {}
+  }
+}
+

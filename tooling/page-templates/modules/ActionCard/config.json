@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ActionCard",
+    "name": "ActionCard",
+    "logic": "ActionCard",
+    "outputPath": "./src/generated/components/ActionCard",
+    "view": "default"
+  }
+]

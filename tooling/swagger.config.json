@@ -1,0 +1,11 @@
+{
+  "targets": [
+    {
+      "name": "mock-activity",
+      "source": "./vendor/swagger-trans-ts/temp.json",
+      "output": "./src/generated/service/activity",
+      "hostExpression": "AppConfigStore.apiOrigin",
+      "filter": "./tooling/api-filter.json"
+    }
+  ]
+}

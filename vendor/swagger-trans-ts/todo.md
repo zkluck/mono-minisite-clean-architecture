@@ -1,0 +1,3 @@
+- 支持/share_code/{code}这种路径请求
+- 平台支持
+- mock 支持

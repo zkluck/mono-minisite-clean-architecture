@@ -1,0 +1,26 @@
+/* eslint-disable */
+import { AppConfigStore } from '@/shared/config/appConfig';
+import { HttpClient } from '@/shared/http/HttpClient';
+import { pickKeys } from './baseInterface';
+import type { QueryData, RequestExtraConfig, Response } from './baseInterface';
+
+<% const {apies, act, host, _}=it; const allImports=apies.map(item=> {
+  const {requestModule, responseModule} = item;
+  return [requestModule, responseModule];
+  }).flat().filter(item => item)
+
+  const imports = Array.from(new Set(allImports));
+%>
+<% imports.forEach((name)=> { %>
+import * as <%~ name %> from '../I<%~ name %>';
+<% }) %>
+
+const httpClient = new HttpClient(
+  () => <%= host %>,
+  () => AppConfigStore.token
+);
+
+<% apies.forEach((api)=> { %>
+<%~ includeFile('./functionCall.ejs', {api, act, _}) %>
+
+<% }) %>

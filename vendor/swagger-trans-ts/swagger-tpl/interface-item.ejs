@@ -1,0 +1,20 @@
+<% 
+    const {item, act, _} = it;
+    const {type, name, attributes} = item;
+%>
+
+
+<% if(type === 'interface') {%>
+    export interface <%~ name %> {
+        <%~ attributes.map(attr => { %>
+            <%return `${attr.description ? `/** ${attr.description} */\n` : ''} ${attr.name} ${(!_.isNil(attr.required) && !attr.required) ? '?':''}: ${attr.value};` %>
+        <%}).join('\n') + '\n' %>
+    }
+
+<% } else if(type === 'enum') {  %>
+    export enum <%~ name%> {
+        <%~ attributes.map(attr => { %>
+            <% return `${attr.description ? `/** ${attr.description} */\n` : ''} ${attr.name}= '${attr.value}', `%>
+        <%}).join('\n') + '\n' %>
+    }
+<% } %>

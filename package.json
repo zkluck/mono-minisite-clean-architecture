@@ -1,0 +1,44 @@
+{
+  "name": "mono-minisite-clean-architecture",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:dev": "cross-env BUILD_ENV=development vite build --mode development",
+    "build:prod": "cross-env BUILD_ENV=production vite build --mode production",
+    "preview": "vite preview",
+    "create:feature": "node ./scripts/create-feature.mjs",
+    "generate:api-filter": "node ./scripts/toolchain/generate-api-filter.cjs",
+    "generate:service-mapper": "node ./scripts/toolchain/generate-service-mapper.cjs",
+    "generate:components": "node ./scripts/toolchain/generate-components.cjs",
+    "generate:pages": "node ./scripts/toolchain/generate-page.cjs",
+    "generate:swagger": "node ./scripts/toolchain/generate-swagger.cjs",
+    "generate:toolchain": "pnpm generate:api-filter && pnpm generate:components && pnpm generate:pages && pnpm generate:service-mapper"
+  },
+  "dependencies": {
+    "@radix-ui/react-label": "^2.1.8",
+    "@radix-ui/react-slot": "^1.2.4",
+    "classnames": "^2.5.1",
+    "crypto-js": "^4.2.0",
+    "js-cookie": "^3.0.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.69.0",
+    "react-router-dom": "^6.30.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-legacy": "^4.1.1",
+    "@xgheaven/nos-node-sdk": "^0.2.5",
+    "@types/crypto-js": "^4.2.2",
+    "@types/js-cookie": "^3.0.6",
+    "@types/react": "^18.3.27",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react-swc": "^3.11.0",
+    "cross-env": "^7.0.3",
+    "swagger-trans-ts": "file:./vendor/swagger-trans-ts",
+    "typescript": "^5.9.3",
+    "vite": "^4.5.14"
+  }
+}

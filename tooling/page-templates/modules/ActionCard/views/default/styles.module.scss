@@ -1,0 +1,31 @@
+.card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(22, 32, 51, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(247, 250, 255, 0.94));
+}
+
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(29, 99, 243, 0.08);
+  color: #1d63f3;
+  font-size: 12px;
+}
+
+.title {
+  margin: 0;
+  color: #162033;
+  font-size: 18px;
+}
+
+.description {
+  margin: 0;
+  color: #5c6b82;
+  font-size: 14px;
+  line-height: 1.7;
+}

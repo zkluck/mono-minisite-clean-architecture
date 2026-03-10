@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ActionPanel",
+    "name": "ActionPanel",
+    "logic": "ActionPanel",
+    "outputPath": "./src/generated/components/ActionPanel",
+    "view": "default",
+    "slot": {
+      "ActionCard": {
+        "name": "ActionCard",
+        "logic": "ActionCard",
+        "view": "default"
+      }
+    }
+  }
+]
